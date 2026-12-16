@@ -27,7 +27,25 @@ ENTRY = (
 )
 
 
+BLEND_GRAMS = {
+    "rich mahogany": 6.0,
+    "black teakwood": 4.5,
+    "dark oak": 3.0,
+    "frosted lavender": 1.5,
+}
+WAX_GRAMS = 185.0
+
+
+def check_blend() -> None:
+    fragrance = sum(BLEND_GRAMS.values())
+    assert fragrance == 15.0
+    assert WAX_GRAMS + fragrance == 200.0
+    assert round(fragrance / WAX_GRAMS * 100, 1) == 8.1
+    assert 1 <= len(ENTRY) <= 1000
+
+
 def main() -> None:
+    check_blend()
     out = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(ENTRY, encoding="utf-8")
